@@ -1,0 +1,91 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.projectt48</groupId>
+    <artifactId>T6</artifactId>
+    <version>0.0.1</version>
+    <packaging>jar</packaging>
+    <name>T6</name>
+    <description>Core partagé : le contrat d'échange entre HiF et ses clients : le contrat d'échange, et rien d'autre.</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Java 21 : le plancher des bibliothèques maison (globalEncrypt-vector, modelUnify, T10
+             sont tous en bytecode 65). Le serveur tourne en 26 et lit donc sans peine ; c'est
+             l'application Android qui devra monter sa chaîne d'outils pour lire du 65. -->
+        <java.version>21</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <release.urlComplex>hope-2::https://maven.project-t48.com/repository/projectt48-release
+        </release.urlComplex>
+        <snapshot.urlComplex>hope-1::https://maven.project-t48.com/repository/projectt48-snapshot
+        </snapshot.urlComplex>
+        <release.url>https://maven.project-t48.com/repository/projectt48-release</release.url>
+        <snapshot.url>https://maven.project-t48.com/repository/projectt48-snapshot</snapshot.url>
+        <plugin.compiler.version>3.13.0</plugin.compiler.version>
+        <plugin.deploy.version>3.1.2</plugin.deploy.version>
+        <jspecify.version>1.0.0</jspecify.version>
+    </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>ReleaseWrite</id>
+            <name>release-hope</name>
+            <url>${release.url}</url>
+        </repository>
+        <snapshotRepository>
+            <id>SnapshotWrite</id>
+            <name>snapshot-hope</name>
+            <url>${snapshot.url}</url>
+        </snapshotRepository>
+    </distributionManagement>
+
+    <repositories>
+        <repository>
+            <id>allRead</id>
+            <url>${release.url}</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>false</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
+    <build>
+        <finalName>${project.artifactId}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${plugin.compiler.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+                <version>${plugin.deploy.version}</version>
+                <configuration>
+                    <altDeploymentRepository>${release.urlComplex}</altDeploymentRepository>
+                    <altSnapshotDeploymentRepository>${snapshot.urlComplex}</altSnapshotDeploymentRepository>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <!-- Annotations de nullité seules : rien qui lie le core à un hôte. Surtout pas
+             androidx.annotation, que les modèles de l'application portaient jusqu'ici — un core
+             consommé par un serveur ne peut pas dépendre du SDK Android. -->
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${jspecify.version}</version>
+        </dependency>
+    </dependencies>
+
+</project>

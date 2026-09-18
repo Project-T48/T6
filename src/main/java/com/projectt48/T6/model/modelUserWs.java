@@ -1,0 +1,118 @@
+/*
+ *
+ */
+package com.projectt48.T6.model;
+
+import com.projectt48.T6.enums.enumStatusConnectionUser;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.concurrent.ConcurrentHashMap;
+
+// TODO: Auto-generated Javadoc
+public class modelUserWs implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    private ConcurrentHashMap<String, enumStatusConnectionUser> mapMachineStatus = new ConcurrentHashMap<>();
+
+    private ConcurrentHashMap<String, ArrayList<String>> mapListGroupConnectedMachine = new ConcurrentHashMap<>();
+    private String idUser = "";
+    private String name = "";
+    private String photoUser = "";
+    private String signature = "";
+
+    private int nbMessageDay = 0, nbMessageAll = 0;
+
+    public int getNbMessageDay() {
+        return nbMessageDay;
+    }
+
+    public void setNbMessageDay(int nbMessageDay) {
+        this.nbMessageDay = nbMessageDay;
+    }
+
+    public int getNbMessageAll() {
+        return nbMessageAll;
+    }
+
+    public void setNbMessageAll(int nbMessageAll) {
+        this.nbMessageAll = nbMessageAll;
+    }
+
+    private ArrayList<modelCirclePurchase> modelCirclePurchases = new ArrayList<>();
+
+    public ArrayList<modelCirclePurchase> getModelCirclePurchases() {
+        return modelCirclePurchases;
+    }
+
+    public void setModelCirclePurchases(ArrayList<modelCirclePurchase> modelCirclePurchases) {
+        this.modelCirclePurchases = modelCirclePurchases;
+    }
+
+    public String getIdUser() {
+        return idUser;
+    }
+
+    public void setIdUser(String idUser) {
+        this.idUser = idUser;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String nameUser) {
+        this.name = nameUser;
+    }
+
+    public String getPhotoUser() {
+        return photoUser;
+    }
+
+    public void setPhotoUser(String photoUser) {
+        this.photoUser = photoUser;
+    }
+
+    public String getSignature() {
+        return signature;
+    }
+
+    public void setSignature(String signature) {
+        this.signature = signature;
+    }
+
+    public ConcurrentHashMap<String, enumStatusConnectionUser> getMapMachineStatus() {
+        return mapMachineStatus;
+    }
+
+    public void setMapMachineStatus(ConcurrentHashMap<String, enumStatusConnectionUser> mapMachineStatus) {
+        this.mapMachineStatus = mapMachineStatus;
+    }
+
+    public void setMapListGroupConnectedMachine(ConcurrentHashMap<String, ArrayList<String>> mapListGroupConnectedMachine) {
+        this.mapListGroupConnectedMachine = mapListGroupConnectedMachine;
+    }
+
+    public void setMachineStatus(String machine, enumStatusConnectionUser status) {
+        mapMachineStatus.remove(machine);
+        mapMachineStatus.put(machine, status);
+        if (!mapListGroupConnectedMachine.containsKey(machine)) {
+            mapListGroupConnectedMachine.put(machine, new ArrayList<>());
+        }
+
+    }
+    public ConcurrentHashMap<String, ArrayList<String>> getMapListGroupConnectedMachine() {
+        return mapListGroupConnectedMachine;
+    }
+
+    public void setListGroupConnectedMachine(String machine, ArrayList<String> listGroupConnected, boolean removeOldValue) {
+        ArrayList<String> tempoList = new ArrayList<>();
+        if (mapListGroupConnectedMachine.containsKey(machine) && !removeOldValue) {
+            tempoList.addAll(mapListGroupConnectedMachine.get(machine));
+        }
+        tempoList.addAll(listGroupConnected);
+
+        mapListGroupConnectedMachine.remove(machine);
+        mapListGroupConnectedMachine.put(machine, tempoList);
+    }
+}

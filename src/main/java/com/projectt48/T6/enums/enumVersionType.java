@@ -1,7 +1,5 @@
 package com.projectt48.T6.enums;
 
-import java.util.HashMap;
-
 public enum enumVersionType {
 
     release("Release "),
@@ -11,22 +9,22 @@ public enum enumVersionType {
 
     RC("Release candidate");
 
-    private static final HashMap<Object, Object> map = new HashMap<>();
-
-    static {
-        for (enumVersionType length : enumVersionType.values()) {
-            map.put(length.value, length);
-        }
-    }
-
     private final String value;
 
     enumVersionType(String i) {
         this.value = i;
     }
 
-    public static enumVersionType valueOf(int pageType) {
-        return (enumVersionType) map.get(pageType);
+    /**
+     * Retrouve la constante d'après son libellé ({@link #getValue()}), ou {@code null} si aucune ne
+     * correspond. Remplace {@code valueOf(int)}, dont la table était indexée par libellé et ne
+     * répondait donc jamais à un entier.
+     */
+    public static enumVersionType fromValue(String value) {
+        for (enumVersionType type : values()) {
+            if (type.value.equals(value)) return type;
+        }
+        return null;
     }
 
     public String getValue() {

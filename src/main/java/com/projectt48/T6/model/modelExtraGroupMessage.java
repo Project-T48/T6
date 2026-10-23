@@ -27,11 +27,11 @@ public class modelExtraGroupMessage implements Serializable {
         return messageGroups;
     }
 
-    public void setMessageGroups(ArrayList<modelMessageGroup> messageGroups) {
+    public synchronized void setMessageGroups(ArrayList<modelMessageGroup> messageGroups) {
         this.messageGroups.addAll(messageGroups);
     }
 
-    public void setMessageGroups(modelMessageGroup messageGroup) {
+    public synchronized void setMessageGroups(modelMessageGroup messageGroup) {
         this.messageGroups.add(messageGroup);
     }
 

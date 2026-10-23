@@ -18,7 +18,7 @@ public class modelExtraGroupUser implements Serializable {
      *
      * @return the last user message
      */
-    String getLastUserMessage() {
+    public String getLastUserMessage() {
         return lastUserMessage;
     }
 
@@ -114,31 +114,25 @@ public class modelExtraGroupUser implements Serializable {
         return mapUserAndStatus;
     }
 
-    public void setMapUserAndStatus(HashMap<String, enumRefActionGroupSuivi> mapUserAndStatus) {
+    public synchronized void setMapUserAndStatus(HashMap<String, enumRefActionGroupSuivi> mapUserAndStatus) {
         this.mapUserAndStatus = mapUserAndStatus;
     }
 
-    public enumRefActionGroupSuivi getUserStatus(String idUser) {
-        enumRefActionGroupSuivi refActionGroupSuivi = enumRefActionGroupSuivi.never;
-        if (mapUserAndStatus.containsKey(idUser)) {
-            refActionGroupSuivi = mapUserAndStatus.get(idUser);
-        }
-
-        return refActionGroupSuivi;
+    // la table est lue et écrite depuis plusieurs fils côté serveur : les accès passent par le moniteur
+    public synchronized enumRefActionGroupSuivi getUserStatus(String idUser) {
+        final enumRefActionGroupSuivi status = mapUserAndStatus.get(idUser);
+        return status != null ? status : enumRefActionGroupSuivi.never;
     }
 
-    public void setUserAndStatus(String userAuthorized, enumRefActionGroupSuivi enumRefActionGroupSuivi) {
-        this.mapUserAndStatus.remove(userAuthorized);
+    public synchronized void setUserAndStatus(String userAuthorized, enumRefActionGroupSuivi enumRefActionGroupSuivi) {
         this.mapUserAndStatus.put(userAuthorized, enumRefActionGroupSuivi);
     }
 
-    public ArrayList<String> getListUserForStatus(enumRefActionGroupSuivi refActionGroupSuivi) {
+    public synchronized ArrayList<String> getListUserForStatus(enumRefActionGroupSuivi refActionGroupSuivi) {
         ArrayList<String> idUser = new ArrayList<>();
 
         for (Map.Entry<String, enumRefActionGroupSuivi> entry : this.mapUserAndStatus.entrySet()) {
-            if (!idUser.contains(entry.getKey()) && entry.getValue().equals(refActionGroupSuivi)) {
-                idUser.add(entry.getKey());
-            }
+            if (refActionGroupSuivi == entry.getValue()) idUser.add(entry.getKey());
         }
         return idUser;
     }

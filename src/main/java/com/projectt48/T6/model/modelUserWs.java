@@ -94,25 +94,21 @@ public class modelUserWs implements Serializable {
     }
 
     public void setMachineStatus(String machine, enumStatusConnectionUser status) {
-        mapMachineStatus.remove(machine);
         mapMachineStatus.put(machine, status);
-        if (!mapListGroupConnectedMachine.containsKey(machine)) {
-            mapListGroupConnectedMachine.put(machine, new ArrayList<>());
-        }
-
+        mapListGroupConnectedMachine.putIfAbsent(machine, new ArrayList<>());
     }
     public ConcurrentHashMap<String, ArrayList<String>> getMapListGroupConnectedMachine() {
         return mapListGroupConnectedMachine;
     }
 
     public void setListGroupConnectedMachine(String machine, ArrayList<String> listGroupConnected, boolean removeOldValue) {
-        ArrayList<String> tempoList = new ArrayList<>();
-        if (mapListGroupConnectedMachine.containsKey(machine) && !removeOldValue) {
-            tempoList.addAll(mapListGroupConnectedMachine.get(machine));
-        }
-        tempoList.addAll(listGroupConnected);
-
-        mapListGroupConnectedMachine.remove(machine);
-        mapListGroupConnectedMachine.put(machine, tempoList);
+        // une seule opération sur la table : un lecteur ne voit jamais la machine absente entre
+        // le retrait de l'ancienne liste et la pose de la nouvelle
+        mapListGroupConnectedMachine.compute(machine, (key, old) -> {
+            final ArrayList<String> tempoList = new ArrayList<>();
+            if (old != null && !removeOldValue) tempoList.addAll(old);
+            tempoList.addAll(listGroupConnected);
+            return tempoList;
+        });
     }
 }

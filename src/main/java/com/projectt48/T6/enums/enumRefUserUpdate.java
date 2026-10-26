@@ -10,5 +10,12 @@ public enum enumRefUserUpdate {
 
     signature,
 
-    read13Circle
+    read13Circle,
+
+    /**
+     * La photo de profil : la valeur est le chemin, relatif au serveur de ressources, d'un fichier
+     * déjà déposé sous {@code RessourceUser/<idUser>/}. Ajoutée en dernier : l'ordre existant ne
+     * bouge pas.
+     */
+    photo
 }

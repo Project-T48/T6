@@ -19,5 +19,15 @@ public enum enumWs {
     registeredPrivateKeyWs,
     registeredGroupsAndKeysWs,
     notificationDisconnectToGroups,
-    registeredUserWs
+    registeredUserWs,
+    /**
+     * Server to client only: a message was deleted. The payload is a {@code modelDeletedWs} whose
+     * {@code idMessage} is set. A client never sends it: HiF ignores it.
+     */
+    notificationDeleteMessageWs,
+    /**
+     * Server to client only: a group was deleted. The payload is a {@code modelDeletedWs} whose
+     * {@code idMessage} is {@code null}. A client never sends it: HiF ignores it.
+     */
+    notificationDeleteGroupWs
 }

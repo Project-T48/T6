@@ -2,9 +2,11 @@ package com.projectt48.T6.enums;
 
 import com.projectt48.T6.model.identity.modelIdentityBirth;
 import com.projectt48.T6.model.identity.modelIdentityCard;
+import com.projectt48.T6.model.identity.modelIdentityCopy;
 import com.projectt48.T6.model.identity.modelIdentityCountersign;
 import com.projectt48.T6.model.identity.modelIdentityDelete;
 import com.projectt48.T6.model.identity.modelIdentityEmergency;
+import com.projectt48.T6.model.identity.modelIdentityExport;
 import com.projectt48.T6.model.identity.modelIdentityMove;
 import com.projectt48.T6.model.identity.modelIdentityReceipt;
 import com.projectt48.T6.model.identity.modelIdentityReturn;
@@ -33,6 +35,8 @@ public enum enumIdentityDocument {
     ticket("hif.ticket", modelIdentityTicket.class),
     token("hif.migration.token", modelIdentityToken.class),
     receipt("hif.migration.receipt", modelIdentityReceipt.class),
+    copy("hif.copy", modelIdentityCopy.class),
+    export("hif.migration.export", modelIdentityExport.class),
     revoke("hif.revoke", modelIdentityRevoke.class),
     delete("hif.delete", modelIdentityDelete.class);
 

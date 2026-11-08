@@ -23,9 +23,13 @@ module com.projectt48.T6 {
 
     exports com.projectt48.T6.model;
     exports com.projectt48.T6.enums;
+    exports com.projectt48.T6.model.identity;
 
     // Gson (de)serialises the models by reflection: without this, a client that runs T7 on the module
     // path cannot decode a single event. The module is not required here (T6 needs no JSON library), so
     // the compiler warns that it is unknown: that is expected.
     opens com.projectt48.T6.model to com.google.gson;
+
+    // The identity documents are signed in the form modelUnify gives them, and read back through it.
+    opens com.projectt48.T6.model.identity;
 }

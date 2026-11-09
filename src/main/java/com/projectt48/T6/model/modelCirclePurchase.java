@@ -22,7 +22,7 @@ public class modelCirclePurchase implements Serializable {
 
     private boolean numberUserConvers = false;
 
-    private boolean timeDisplays = false;
+    private boolean timeDisplay = false;
 
     public modelCirclePurchase() {
 
@@ -69,11 +69,11 @@ public class modelCirclePurchase implements Serializable {
     }
 
     public boolean isTimeDisplays() {
-        return timeDisplays;
+        return timeDisplay;
     }
 
     public void setTimeDisplays(boolean purchaseTime) {
-        this.timeDisplays = purchaseTime;
+        this.timeDisplay = purchaseTime;
     }
 
     public HashMap<String, Boolean> getPurchaseNewReward() {

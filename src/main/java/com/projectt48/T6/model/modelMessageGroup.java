@@ -40,9 +40,9 @@ public class modelMessageGroup implements Serializable {
     private long date = 0L;
 
     /**
-     * The position message.
+     * The points of the message: the weighted votes it received, two decimals (POINTS-V2.md §2).
      */
-    private int points = 0;
+    private double points = 0;
     /**
      * The obsolete.
      */
@@ -159,7 +159,7 @@ public class modelMessageGroup implements Serializable {
      *
      * @return the points message
      */
-    public int getPoints() {
+    public double getPoints() {
         return points;
     }
 
@@ -168,7 +168,7 @@ public class modelMessageGroup implements Serializable {
      *
      * @param pointsMessage the new points message
      */
-    public void setPoints(int pointsMessage) {
+    public void setPoints(double pointsMessage) {
         this.points = pointsMessage;
     }
 

@@ -29,5 +29,9 @@ public enum enumWs {
      * Server to client only: a group was deleted. The payload is a {@code modelDeletedWs} whose
      * {@code idMessage} is {@code null}. A client never sends it: HiF ignores it.
      */
-    notificationDeleteGroupWs
+    notificationDeleteGroupWs,
+    /** An alert of the events channel, signed with the key of its kind (modelAlert). */
+    alertWs,
+    /** A session receives again, or declines, the alerts of a weak kind (modelAlertSubscription). */
+    alertSubscriptionWs
 }

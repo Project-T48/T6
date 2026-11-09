@@ -3,12 +3,31 @@
  */
 package com.projectt48.T6.model;
 
+import com.projectt48.T6.enums.enumAlertType;
+import java.util.HashMap;
 import java.io.Serializable;
 
 // TODO: Auto-generated Javadoc
 public class modelKeyPrivateUser implements Serializable {
 
     private volatile String keyUpdate = "", keySignal = "", keyGroup = "", keyDisconnectGroup = "", keyRegisteredUser = "", keyActionUserPrivateGroup = "";
+
+    /** One key per kind of alert, by the name of the kind (enumAlertType). */
+    private volatile HashMap<String, String> alertKeys = new HashMap<>();
+
+    public HashMap<String, String> getAlertKeys() {
+        return alertKeys;
+    }
+
+    public void setAlertKeys(HashMap<String, String> alertKeys) {
+        this.alertKeys = alertKeys != null ? alertKeys : new HashMap<>();
+    }
+
+    /** The key of this kind of alert, or null if the server did not give it. */
+    public String alertKey(enumAlertType type) {
+        final HashMap<String, String> keys = alertKeys;
+        return type == null || keys == null ? null : keys.get(type.name());
+    }
 
     public String getKeyGroup() {
         return keyGroup;

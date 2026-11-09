@@ -41,6 +41,31 @@ public class modelUserWs implements Serializable {
 
     private ArrayList<modelCirclePurchase> modelCirclePurchases = new ArrayList<>();
 
+    /** The circle the user holds, computed by HiF (POINTS-V2.md §1); empty when the server did not say. */
+    private String idCircle = "";
+
+    public String getIdCircle() {
+        return idCircle;
+    }
+
+    public void setIdCircle(String idCircle) {
+        this.idCircle = idCircle;
+    }
+
+    /**
+     * How long the messages of this user stay displayed, in milliseconds, computed by HiF from the circle held and the
+     * items bought; 0 when the server did not say.
+     */
+    private long timeDisplay = 0;
+
+    public long getTimeDisplay() {
+        return timeDisplay;
+    }
+
+    public void setTimeDisplay(long timeDisplay) {
+        this.timeDisplay = timeDisplay;
+    }
+
     public ArrayList<modelCirclePurchase> getModelCirclePurchases() {
         return modelCirclePurchases;
     }

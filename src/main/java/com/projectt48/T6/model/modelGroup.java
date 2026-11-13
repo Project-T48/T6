@@ -1,10 +1,13 @@
 package com.projectt48.T6.model;
 
 
+import com.projectt48.T6.enums.enumGroupContent;
 import com.projectt48.T6.enums.enumTypeGroup;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.EnumSet;
 
 public class modelGroup implements Serializable {
 
@@ -31,6 +34,13 @@ public class modelGroup implements Serializable {
      * The nb user.
      */
     private boolean reported = false;
+
+    /**
+     * The kinds of content the creator forbade at the creation of the group, never changed afterwards (HiF
+     * APRES-TESTS.md §3); empty for a group that forbids nothing, and for every group made before. A name this
+     * version does not know arrives as {@code null} and is ignored by {@link #getForbiddenContent()}.
+     */
+    private ArrayList<enumGroupContent> forbiddenContent = new ArrayList<>();
 
     /**
      * Instantiates a new model group.
@@ -166,6 +176,20 @@ public class modelGroup implements Serializable {
 
     public void setReported(boolean reported) {
         this.reported = reported;
+    }
+
+    /** The kinds of content forbidden in the group, in the order of {@link enumGroupContent}; a copy. */
+    public EnumSet<enumGroupContent> getForbiddenContent() {
+        return enumGroupContent.sorted(forbiddenContent);
+    }
+
+    public void setForbiddenContent(Collection<enumGroupContent> forbiddenContent) {
+        this.forbiddenContent = new ArrayList<>(enumGroupContent.sorted(forbiddenContent));
+    }
+
+    /** May this kind of content be posted in the group, as far as the group says (the circle rights aside)? */
+    public boolean allows(enumGroupContent kind) {
+        return kind == null || !getForbiddenContent().contains(kind);
     }
 
     public enumTypeGroup getTypeGroup() {

@@ -39,8 +39,13 @@ public class modelSurvey implements Serializable {
     private int answerCount;
     /** This account may see the results now. */
     private boolean resultsVisible;
-    /** What answering costs this account, in points, as a vote does. */
+    /** What answering costs this account: 0, answering is free (HiF 2.0.0-beta-19, APRES-TESTS.md §10). */
     private double answerCost;
+    /**
+     * The participants its creator paid for (1 point each, divided by the weight of the creator's circle): the survey
+     * closes when they are all taken. 0 from a HiF older than 2.0.0-beta-19.
+     */
+    private int places;
 
     public modelSurvey() {
     }
@@ -136,6 +141,14 @@ public class modelSurvey implements Serializable {
 
     public void setAnswered(boolean answered) {
         this.answered = answered;
+    }
+
+    public int getPlaces() {
+        return places;
+    }
+
+    public void setPlaces(int places) {
+        this.places = places;
     }
 
     public int getAnswerCount() {

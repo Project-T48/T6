@@ -2,6 +2,7 @@ package com.projectt48.T6.model;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Map;
 
 /**
  * What the circle an account holds and the items it bought give it, as computed by HiF (POINTS-V2.md §6). HiF is the
@@ -18,10 +19,28 @@ import java.util.List;
  * @param rewards           the rewards of the circle held, cumulated with those below (names of the HiF enum
  *                          {@code Circles.Reward}: imageMedia, sonMedia, videoMedia, modifMessage, createProtectedGroup,
  *                          createPrivateGroup)
+ * @param costs             what this account's actions cost it now, in points (HiF 2.0.0-beta-19, APRES-TESTS.md
+ *                          §10: the price divided by the weight of its circle): {@code vote}, {@code place} (one
+ *                          survey participant), {@code report_user}, {@code report_group}, {@code report_media};
+ *                          empty from an older HiF
  */
 public record modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
-                                int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards)
+                                int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
+                                Map<String, Double> costs)
         implements Serializable {
+
+    /** The rights without costs (an older HiF). */
+    public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
+                             int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards) {
+        this(idCircle, lawLevel, master, fallen, timeDisplay, sizeExtraUser, numberExtraUser, numberUserConvers, rewards,
+                Map.of());
+    }
+
+    /** What this action costs, or -1 when the server did not say (an older HiF). */
+    public double cost(String action) {
+        final Double cost = costs == null || action == null ? null : costs.get(action);
+        return cost == null ? -1 : cost;
+    }
 
     /** True if the circle held grants this reward. */
     public boolean grants(String reward) {

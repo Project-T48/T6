@@ -11,7 +11,12 @@ public enum enumAlertType {
     /** The circle held or the display time of some accounts changed; body {@code modelCircleChange}, sent to everyone. */
     circleChange(Level.weak),
     /** The rights of the account itself changed; no body, sent to that account only, which reads its rights again. */
-    rightsChange(Level.strong);
+    rightsChange(Level.strong),
+    /**
+     * An event the account answered « yes » or « maybe » to starts soon, as it asked (1 hour or 1 day before); body
+     * {@code modelEventReminder}, sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-13).
+     */
+    eventReminder(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

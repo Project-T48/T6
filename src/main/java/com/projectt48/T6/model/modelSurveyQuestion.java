@@ -13,6 +13,13 @@ public class modelSurveyQuestion implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
 
+    /** The id HiF gives the question when it stores it (its part, HiF 2.0.0-beta-18); empty in a survey being written. */
+    private String id = "";
+    /**
+     * Its page, from 1: the first question is on page 1, each next one on the same page or the next. A HiF older than
+     * 2.0.0-beta-18 ignores it (one page).
+     */
+    private int page = 1;
     private enumSurveyQuestionType type = enumSurveyQuestionType.single;
     private String label = "";
     /** The options of a single, multiple or ranking question, in their order; empty for the others. */
@@ -27,6 +34,22 @@ public class modelSurveyQuestion implements Serializable {
     private String media = "";
 
     public modelSurveyQuestion() {
+    }
+
+    public String getId() {
+        return id == null ? "" : id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public int getPage() {
+        return Math.max(1, page);
+    }
+
+    public void setPage(int page) {
+        this.page = page;
     }
 
     public enumSurveyQuestionType getType() {

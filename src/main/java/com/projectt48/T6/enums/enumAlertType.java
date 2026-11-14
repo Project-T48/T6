@@ -16,7 +16,12 @@ public enum enumAlertType {
      * An event the account answered « yes » or « maybe » to starts soon, as it asked (1 hour or 1 day before); body
      * {@code modelEventReminder}, sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-13).
      */
-    eventReminder(Level.weak);
+    eventReminder(Level.weak),
+    /**
+     * A place freed in an event: the account, which waited for one, now has it; body {@code modelEventReminder} (the
+     * event, its group, title and start), sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-14).
+     */
+    eventPlace(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

@@ -3,7 +3,8 @@ package com.projectt48.T6.model;
 import java.io.Serializable;
 
 /**
- * Body of the alert {@code eventReminder}: an event the account answered starts soon (HiF APRES-TESTS.md §1).
+ * Body of the alerts {@code eventReminder} (an event the account answered starts soon) and {@code eventPlace} (the
+ * account, on the waiting list, now has a place) (HiF APRES-TESTS.md §1).
  *
  * @param idEvent  the event
  * @param idGroup  its group

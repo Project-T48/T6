@@ -21,13 +21,24 @@ import java.util.Map;
  *                          createPrivateGroup)
  * @param costs             what this account's actions cost it now, in points (HiF 2.0.0-beta-19, APRES-TESTS.md
  *                          §10: the price divided by the weight of its circle): {@code vote}, {@code place} (one
- *                          survey participant), {@code report_user}, {@code report_group}, {@code report_media};
+ *                          survey participant), {@code report_user}, {@code report_group}, {@code report_media},
+ *                          {@code complex_content} (the right below) and {@code event} (one event, HiF beta-24);
  *                          empty from an older HiF
+ * @param complexContent    the account bought the right to create complex contents: events and surveys (HiF
+ *                          APRES-TESTS.md §1, owner's answers of 2026-11-14); false from an older HiF
  */
 public record modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
                                 int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
-                                Map<String, Double> costs)
+                                Map<String, Double> costs, boolean complexContent)
         implements Serializable {
+
+    /** The rights without the complex contents (a HiF before beta-24). */
+    public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
+                             int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
+                             Map<String, Double> costs) {
+        this(idCircle, lawLevel, master, fallen, timeDisplay, sizeExtraUser, numberExtraUser, numberUserConvers, rewards,
+                costs, false);
+    }
 
     /** The rights without costs (an older HiF). */
     public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,

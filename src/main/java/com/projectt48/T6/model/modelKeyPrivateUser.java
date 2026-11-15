@@ -12,6 +12,17 @@ public class modelKeyPrivateUser implements Serializable {
 
     private volatile String keyUpdate = "", keySignal = "", keyGroup = "", keyDisconnectGroup = "", keyRegisteredUser = "", keyActionUserPrivateGroup = "";
 
+    /** The key of the signals of the serverless groups (flag meshSignalWs). */
+    private volatile String keyMesh = "";
+
+    public String getKeyMesh() {
+        return keyMesh;
+    }
+
+    public void setKeyMesh(String keyMesh) {
+        this.keyMesh = keyMesh;
+    }
+
     /** One key per kind of alert, by the name of the kind (enumAlertType). */
     private volatile HashMap<String, String> alertKeys = new HashMap<>();
 

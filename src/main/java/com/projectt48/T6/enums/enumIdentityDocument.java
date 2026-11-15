@@ -15,6 +15,10 @@ import com.projectt48.T6.model.identity.modelIdentityRevoke;
 import com.projectt48.T6.model.identity.modelIdentityRotation;
 import com.projectt48.T6.model.identity.modelIdentityTicket;
 import com.projectt48.T6.model.identity.modelIdentityToken;
+import com.projectt48.T6.model.mesh.modelIdentityDevice;
+import com.projectt48.T6.model.mesh.modelMeshCharter;
+import com.projectt48.T6.model.mesh.modelMeshMessage;
+import com.projectt48.T6.model.mesh.modelMeshReceipt;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,7 +42,15 @@ public enum enumIdentityDocument {
     copy("hif.copy", modelIdentityCopy.class),
     export("hif.migration.export", modelIdentityExport.class),
     revoke("hif.revoke", modelIdentityRevoke.class),
-    delete("hif.delete", modelIdentityDelete.class);
+    delete("hif.delete", modelIdentityDelete.class),
+    /** The key of a device, certified by its HiF (SANS-SERVEUR.md §3.1). */
+    device("hif.device", modelIdentityDevice.class),
+    /** The receipt of the creation of a serverless group, signed by HiF (§3.2). */
+    meshReceipt("hif.mesh.receipt", modelMeshReceipt.class),
+    /** The charter of a serverless group, signed by the device key of its creator (§3.3). */
+    meshCharter("hif.mesh", modelMeshCharter.class),
+    /** A message of a serverless group, signed by the device key of its author (§3.4). */
+    meshMessage("hif.mesh.message", modelMeshMessage.class);
 
     private static final Map<String, enumIdentityDocument> BY_TYP = new HashMap<>();
 

@@ -33,5 +33,10 @@ public enum enumWs {
     /** An alert of the events channel, signed with the key of its kind (modelAlert). */
     alertWs,
     /** A session receives again, or declines, the alerts of a weak kind (modelAlertSubscription). */
-    alertSubscriptionWs
+    alertSubscriptionWs,
+    /**
+     * The putting in contact of two members of a serverless group (HiF SANS-SERVEUR.md §4, modelMeshSignal): HiF checks
+     * the charter it carries, fills the sender and passes it to the addressee, keeping nothing.
+     */
+    meshSignalWs
 }

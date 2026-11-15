@@ -13,15 +13,20 @@ public enum enumAlertType {
     /** The rights of the account itself changed; no body, sent to that account only, which reads its rights again. */
     rightsChange(Level.strong),
     /**
-     * An event the account answered « yes » or « maybe » to starts soon, as it asked (1 hour or 1 day before); body
-     * {@code modelEventReminder}, sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-13).
+     * An event the account is an accepted registrant of starts in an hour; body {@code modelEventReminder}, sent to
+     * that account only (HiF APRES-TESTS.md §1, approved 2026-11-13; CARTE.md §4).
      */
     eventReminder(Level.weak),
     /**
-     * A place freed in an event: the account, which waited for one, now has it; body {@code modelEventReminder} (the
-     * event, its group, title and start), sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-14).
+     * A member asks to register to an event; body {@code modelEventRequest}, sent to its organiser only (HiF CARTE.md
+     * §4.3: « l'user dit oui ou non via une petite notif », owner, 2026-11-15).
      */
-    eventPlace(Level.weak);
+    eventRequest(Level.weak),
+    /**
+     * The organiser accepted or refused a registration, or took an accepted registrant back; body
+     * {@code modelEventRequest}, sent to that member only (HiF CARTE.md §4.3).
+     */
+    eventDecision(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

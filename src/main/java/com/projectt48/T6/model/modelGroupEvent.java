@@ -1,7 +1,7 @@
 package com.projectt48.T6.model;
 
-import com.projectt48.T6.enums.enumEventAnswer;
-import com.projectt48.T6.enums.enumEventReminder;
+import com.projectt48.T6.enums.enumEventPrivate;
+import com.projectt48.T6.enums.enumEventRegistration;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -9,73 +9,54 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * An event of a group (HiF APRES-TESTS.md §1): dated, with a place, created by a member who bought the right to create
- * complex contents. Read by the members whose law level is at least its author's; readable 30 days after its end,
- * marked past, then erased.
+ * An event of a group (HiF CARTE.md §4): a rendezvous place on the map, dates, registrations asked by the members and
+ * accepted or refused by the organiser, and optionally a private content handed on the spot. Read by whoever may read
+ * the group (its type decides); readable 30 days after its end, marked past, then erased.
+ *
+ * <p>The place is hidden by default (owner, 2026-11-15): only the organiser and the accepted registrants receive it,
+ * unless the organiser chose to show it ({@link #isPlaceVisible()}). The others see the event, the zone it is in and
+ * the number of registrants.
  */
 public class modelGroupEvent implements Serializable {
 
     @Serial
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 2L;
 
     private String idEvent = "";
     private String idGroup = "";
     private String idAuthor = "";
     private String title = "";
     private String description = "";
-    private double latitude;
-    private double longitude;
-    /** Milliseconds since the epoch. */
     private long startsAt;
     private long endsAt;
     private long createdAt;
-    /** The places the author set; 0 for no limit. Once they are taken, a « yes » goes to the waiting list. */
-    private int places;
-    /** Presence is proven on the spot (a code that changes every 10 seconds and the precise position). */
-    private boolean presenceProof;
-    /** The secret the author's phone computes the code from (base 32); given to the author only, empty otherwise. */
-    private String presenceSecret = "";
-    /** The step of the code lasts this long, in milliseconds (10 000). */
-    private long presenceStepMs;
-    /** The server's clock when it answered: the author's phone corrects its own with it before showing the code. */
-    private long serverTime;
-
-    // ---- the answers, the accounts the reader is kept apart from left out of the lists (not of the counts)
-    private ArrayList<String> coming = new ArrayList<>();
-    private ArrayList<String> waiting = new ArrayList<>();
-    private ArrayList<String> maybe = new ArrayList<>();
-    private int comingCount;
-    private int waitingCount;
-    private int maybeCount;
-    private int noCount;
-    /** Who proved their presence. */
-    private ArrayList<String> present = new ArrayList<>();
-
-    // ---- what concerns the account that reads it
-    /** Its answer; {@code null} while it has not answered. */
-    private enumEventAnswer myAnswer;
-    private enumEventReminder myReminder = enumEventReminder.none;
-    /** It answered « yes » and waits for a place. */
-    private boolean myWaiting;
-    /** It proved its presence. */
-    private boolean myPresent;
+    /** The name of the zone HiF serves around the place (« France », « Auvergne-Rhône-Alpes »), for everyone. */
+    private String zone = "";
+    /** The organiser shows the place to everyone who sees the event. */
+    private boolean placeVisible;
+    /** This reader receives the place: {@link #latitude} and {@link #longitude} are then filled. */
+    private boolean placeShown;
+    private double latitude;
+    private double longitude;
+    /** What the accepted registrants receive on the spot; its value never travels with the event. */
+    private enumEventPrivate privateKind = enumEventPrivate.none;
+    /** How many registrants the organiser accepted. */
+    private int registered;
+    /** This reader's registration. */
+    private enumEventRegistration myState = enumEventRegistration.none;
+    /** This reader arrived on the spot (an accepted registrant). */
+    private boolean myArrived;
+    /** For the organiser only: the accounts that asked and wait for an answer, the accepted ones, those who arrived. */
+    private ArrayList<String> requested = new ArrayList<>();
+    private ArrayList<String> accepted = new ArrayList<>();
+    private ArrayList<String> arrived = new ArrayList<>();
 
     public modelGroupEvent() {
     }
 
-    /** Is it over at this instant? */
+    /** Is the event over? */
     public boolean isPast(long now) {
-        return now >= endsAt;
-    }
-
-    /** Is it going on at this instant? */
-    public boolean isOngoing(long now) {
-        return now >= startsAt && now < endsAt;
-    }
-
-    /** Is there no place left for a new « yes »? */
-    public boolean isFull() {
-        return places > 0 && comingCount >= places;
+        return endsAt <= now;
     }
 
     public String getIdEvent() {
@@ -118,22 +99,6 @@ public class modelGroupEvent implements Serializable {
         this.description = description;
     }
 
-    public double getLatitude() {
-        return latitude;
-    }
-
-    public void setLatitude(double latitude) {
-        this.latitude = latitude;
-    }
-
-    public double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(double longitude) {
-        this.longitude = longitude;
-    }
-
     public long getStartsAt() {
         return startsAt;
     }
@@ -158,139 +123,99 @@ public class modelGroupEvent implements Serializable {
         this.createdAt = createdAt;
     }
 
-    public int getPlaces() {
-        return places;
+    public String getZone() {
+        return zone == null ? "" : zone;
     }
 
-    public void setPlaces(int places) {
-        this.places = places;
+    public void setZone(String zone) {
+        this.zone = zone;
     }
 
-    public boolean isPresenceProof() {
-        return presenceProof;
+    public boolean isPlaceVisible() {
+        return placeVisible;
     }
 
-    public void setPresenceProof(boolean presenceProof) {
-        this.presenceProof = presenceProof;
+    public void setPlaceVisible(boolean placeVisible) {
+        this.placeVisible = placeVisible;
     }
 
-    public String getPresenceSecret() {
-        return presenceSecret == null ? "" : presenceSecret;
+    public boolean isPlaceShown() {
+        return placeShown;
     }
 
-    public void setPresenceSecret(String presenceSecret) {
-        this.presenceSecret = presenceSecret;
+    public void setPlaceShown(boolean placeShown) {
+        this.placeShown = placeShown;
     }
 
-    public long getPresenceStepMs() {
-        return presenceStepMs;
+    public double getLatitude() {
+        return latitude;
     }
 
-    public void setPresenceStepMs(long presenceStepMs) {
-        this.presenceStepMs = presenceStepMs;
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
     }
 
-    public long getServerTime() {
-        return serverTime;
+    public double getLongitude() {
+        return longitude;
     }
 
-    public void setServerTime(long serverTime) {
-        this.serverTime = serverTime;
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
     }
 
-    public List<String> getComing() {
-        return coming == null ? List.of() : coming;
+    public enumEventPrivate getPrivateKind() {
+        return privateKind == null ? enumEventPrivate.none : privateKind;
     }
 
-    public void setComing(List<String> coming) {
-        this.coming = new ArrayList<>(coming);
+    public void setPrivateKind(enumEventPrivate privateKind) {
+        this.privateKind = privateKind;
     }
 
-    public List<String> getWaiting() {
-        return waiting == null ? List.of() : waiting;
+    public int getRegistered() {
+        return registered;
     }
 
-    public void setWaiting(List<String> waiting) {
-        this.waiting = new ArrayList<>(waiting);
+    public void setRegistered(int registered) {
+        this.registered = registered;
     }
 
-    public List<String> getMaybe() {
-        return maybe == null ? List.of() : maybe;
+    public enumEventRegistration getMyState() {
+        return myState == null ? enumEventRegistration.none : myState;
     }
 
-    public void setMaybe(List<String> maybe) {
-        this.maybe = new ArrayList<>(maybe);
+    public void setMyState(enumEventRegistration myState) {
+        this.myState = myState;
     }
 
-    public int getComingCount() {
-        return comingCount;
+    public boolean isMyArrived() {
+        return myArrived;
     }
 
-    public void setComingCount(int comingCount) {
-        this.comingCount = comingCount;
+    public void setMyArrived(boolean myArrived) {
+        this.myArrived = myArrived;
     }
 
-    public int getWaitingCount() {
-        return waitingCount;
+    public List<String> getRequested() {
+        return requested == null ? List.of() : requested;
     }
 
-    public void setWaitingCount(int waitingCount) {
-        this.waitingCount = waitingCount;
+    public void setRequested(List<String> requested) {
+        this.requested = new ArrayList<>(requested);
     }
 
-    public int getMaybeCount() {
-        return maybeCount;
+    public List<String> getAccepted() {
+        return accepted == null ? List.of() : accepted;
     }
 
-    public void setMaybeCount(int maybeCount) {
-        this.maybeCount = maybeCount;
+    public void setAccepted(List<String> accepted) {
+        this.accepted = new ArrayList<>(accepted);
     }
 
-    public int getNoCount() {
-        return noCount;
+    public List<String> getArrived() {
+        return arrived == null ? List.of() : arrived;
     }
 
-    public void setNoCount(int noCount) {
-        this.noCount = noCount;
-    }
-
-    public List<String> getPresent() {
-        return present == null ? List.of() : present;
-    }
-
-    public void setPresent(List<String> present) {
-        this.present = new ArrayList<>(present);
-    }
-
-    public enumEventAnswer getMyAnswer() {
-        return myAnswer;
-    }
-
-    public void setMyAnswer(enumEventAnswer myAnswer) {
-        this.myAnswer = myAnswer;
-    }
-
-    public enumEventReminder getMyReminder() {
-        return myReminder == null ? enumEventReminder.none : myReminder;
-    }
-
-    public void setMyReminder(enumEventReminder myReminder) {
-        this.myReminder = myReminder;
-    }
-
-    public boolean isMyWaiting() {
-        return myWaiting;
-    }
-
-    public void setMyWaiting(boolean myWaiting) {
-        this.myWaiting = myWaiting;
-    }
-
-    public boolean isMyPresent() {
-        return myPresent;
-    }
-
-    public void setMyPresent(boolean myPresent) {
-        this.myPresent = myPresent;
+    public void setArrived(List<String> arrived) {
+        this.arrived = new ArrayList<>(arrived);
     }
 }

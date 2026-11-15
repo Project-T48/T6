@@ -21,12 +21,7 @@ public enum enumAlertType {
      * A place freed in an event: the account, which waited for one, now has it; body {@code modelEventReminder} (the
      * event, its group, title and start), sent to that account only (HiF APRES-TESTS.md §1, approved 2026-11-14).
      */
-    eventPlace(Level.weak),
-    /**
-     * A member of a group shares their position, moves, or stops sharing; body {@code modelSharedPosition}, sent to the
-     * other members of the group connected (HiF APRES-TESTS.md §1; proposed 2026-11-14, owner without preference).
-     */
-    position(Level.weak);
+    eventPlace(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

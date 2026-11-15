@@ -43,6 +43,12 @@ public class modelGroup implements Serializable {
     private ArrayList<enumGroupContent> forbiddenContent = new ArrayList<>();
 
     /**
+     * The city where the group was created (HiF CARTE.md §3.2), when its creator chose to give it and the reader may
+     * see it (the type of the group decides); {@code null} otherwise. Only the search sends it.
+     */
+    private modelCity city;
+
+    /**
      * Instantiates a new model group.
      */
     public modelGroup() {
@@ -51,6 +57,15 @@ public class modelGroup implements Serializable {
 
     public String getName() {
         return name;
+    }
+
+    /** The city where the group was created, or {@code null} (HiF CARTE.md §3.2). */
+    public modelCity getCity() {
+        return city;
+    }
+
+    public void setCity(modelCity city) {
+        this.city = city;
     }
 
     /**

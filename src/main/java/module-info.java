@@ -24,6 +24,7 @@ module com.projectt48.T6 {
     exports com.projectt48.T6.model;
     exports com.projectt48.T6.enums;
     exports com.projectt48.T6.model.identity;
+    exports com.projectt48.T6.model.mesh;
 
     // Gson (de)serialises the models by reflection: without this, a client that runs T7 on the module
     // path cannot decode a single event. The module is not required here (T6 needs no JSON library), so
@@ -32,4 +33,7 @@ module com.projectt48.T6 {
 
     // The identity documents are signed in the form modelUnify gives them, and read back through it.
     opens com.projectt48.T6.model.identity;
+
+    // The serverless groups: signed like the identity documents (modelUnify on HiF), read by Gson in T7.
+    opens com.projectt48.T6.model.mesh;
 }

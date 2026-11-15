@@ -17,9 +17,17 @@ import java.util.List;
  * @param receipt the receipt of the creation, a compact JWS
  * @param device the certificate of the creator's device key, a compact JWS
  * @param iat the date of the revision
+ * @param level the creator's optional rule (owner, 2026-11-15): when true, the law level of each member must be at
+ *              least the creator's; chosen at the creation, it does not change afterwards
  */
 public record modelMeshCharter(String group, String creator, long rev, List<String> members, String history,
-                               String receipt, String device, long iat) implements Serializable {
+                               String receipt, String device, long iat, boolean level) implements Serializable {
+
+    /** A charter without the law-level rule. */
+    public modelMeshCharter(String group, String creator, long rev, List<String> members, String history,
+                            String receipt, String device, long iat) {
+        this(group, creator, rev, members, history, receipt, device, iat, false);
+    }
 
     public static final String CATCH_UP = "catchUp";
     public static final String DIRECT = "direct";

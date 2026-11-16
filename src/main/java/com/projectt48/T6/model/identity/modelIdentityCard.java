@@ -1,6 +1,7 @@
 package com.projectt48.T6.model.identity;
 
 import java.io.Serializable;
+import java.util.List;
 
 /**
  * The public card ({@code hif.card}, IDENTITY.md §5.1), signed by the current master at each connection.
@@ -14,6 +15,9 @@ import java.io.Serializable;
  * @param circle circle identifier; each server applies its own rules to it (V15)
  * @param online the user is connected to the master at this instant
  * @param iat date
+ * @param possessions the items owned, bought on the master (owner, 2026-11-16): each instance applies them only if its
+ *                    own circles and contents allow; never null (empty for none)
+ * @param complexContent the right to create complex contents (events, surveys) was bought on the master
  */
 public record modelIdentityCard(
         String id,
@@ -23,5 +27,7 @@ public record modelIdentityCard(
         String key,
         String circle,
         boolean online,
-        long iat) implements Serializable {
+        long iat,
+        List<modelIdentityPossession> possessions,
+        boolean complexContent) implements Serializable {
 }

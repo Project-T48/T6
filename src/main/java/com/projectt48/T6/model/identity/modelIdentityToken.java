@@ -11,6 +11,8 @@ import java.io.Serializable;
  * @param jti 16 random bytes, base64url
  * @param iat date
  * @param exp iat + 15 minutes
+ * @param major the major version of the future master (owner, 2026-11-16): the master that leaves never gives the
+ *              account to a HiF of another major version; 0 in a token from a HiF that did not say it
  */
 public record modelIdentityToken(
         String id,
@@ -18,5 +20,6 @@ public record modelIdentityToken(
         String key,
         String jti,
         long iat,
-        long exp) implements Serializable {
+        long exp,
+        int major) implements Serializable {
 }

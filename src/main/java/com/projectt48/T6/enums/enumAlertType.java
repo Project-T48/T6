@@ -26,7 +26,14 @@ public enum enumAlertType {
      * The organiser accepted or refused a registration, or took an accepted registrant back; body
      * {@code modelEventRequest}, sent to that member only (HiF CARTE.md §4.3).
      */
-    eventDecision(Level.weak);
+    eventDecision(Level.weak),
+    /**
+     * The administration announced, moved or called off a maintenance of HiF; body {@code modelMaintenance}, sent to
+     * everyone connected, and again to each account that connects while it is announced (HiF APRES-TESTS.md §13,
+     * owner, 2026-11-16: a notice the administration sets, 0 meaning at once, then no T8 connected). A start of 0
+     * means called off.
+     */
+    maintenance(Level.strong);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

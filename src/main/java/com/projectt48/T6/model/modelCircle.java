@@ -27,6 +27,9 @@ public class modelCircle implements Serializable {
 
     private int numberUserConvers = 0;
 
+    /** Real-time (WebSocket) connections to secondary HiF servers this circle's item gives (owner, 2026-11-17). */
+    private int liveConnections = 0;
+
     private long timeDisplays = 0;
 
     private int nbItemCircle = 0;
@@ -103,6 +106,14 @@ public class modelCircle implements Serializable {
 
     public void setNumberUserConvers(int numberUserConvers) {
         this.numberUserConvers = numberUserConvers;
+    }
+
+    public int getLiveConnections() {
+        return liveConnections;
+    }
+
+    public void setLiveConnections(int liveConnections) {
+        this.liveConnections = liveConnections;
     }
 
     public long getTimeDisplays() {

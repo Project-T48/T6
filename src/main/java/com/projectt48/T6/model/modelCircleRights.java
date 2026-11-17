@@ -26,11 +26,21 @@ import java.util.Map;
  *                          empty from an older HiF
  * @param complexContent    the account bought the right to create complex contents: events and surveys (HiF
  *                          APRES-TESTS.md §1, owner's answers of 2026-11-14); false from an older HiF
+ * @param liveConnections   how many secondary HiF servers this account may follow in real time (WebSocket), from the
+ *                          item bought in its circles (owner, 2026-11-17); 0 from an older HiF
  */
 public record modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
                                 int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
-                                Map<String, Double> costs, boolean complexContent)
+                                Map<String, Double> costs, boolean complexContent, int liveConnections)
         implements Serializable {
+
+    /** The rights without the real-time connections (a HiF before beta-59). */
+    public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
+                             int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
+                             Map<String, Double> costs, boolean complexContent) {
+        this(idCircle, lawLevel, master, fallen, timeDisplay, sizeExtraUser, numberExtraUser, numberUserConvers, rewards,
+                costs, complexContent, 0);
+    }
 
     /** The rights without the complex contents (a HiF before beta-24). */
     public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,

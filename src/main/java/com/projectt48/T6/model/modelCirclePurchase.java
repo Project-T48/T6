@@ -22,6 +22,8 @@ public class modelCirclePurchase implements Serializable {
 
     private boolean numberUserConvers = false;
 
+    private boolean liveConnections = false;
+
     private boolean timeDisplay = false;
 
     public modelCirclePurchase() {
@@ -66,6 +68,14 @@ public class modelCirclePurchase implements Serializable {
 
     public void setNumberUserConvers(boolean purchaseNumberUserConvers) {
         this.numberUserConvers = purchaseNumberUserConvers;
+    }
+
+    public boolean isLiveConnections() {
+        return liveConnections;
+    }
+
+    public void setLiveConnections(boolean purchaseLiveConnections) {
+        this.liveConnections = purchaseLiveConnections;
     }
 
     public boolean isTimeDisplays() {

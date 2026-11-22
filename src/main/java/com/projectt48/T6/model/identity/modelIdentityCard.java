@@ -20,6 +20,9 @@ import java.util.List;
  * @param complexContent the right to create complex contents (events, surveys) was bought on the master
  * @param major the major version of the HiF that signed it (owner, 2026-11-16): an instance of another major version
  *              refuses it; 0 in a card from a HiF that did not say it
+ * @param devices the public keys (base64url) of the devices registered on the master (IDENTITY.md §5.7; owner,
+ *                2026-11-22): one of them consents to an emergency migration; never null (empty for none, and in a
+ *                card from a HiF that did not say it)
  */
 public record modelIdentityCard(
         String id,
@@ -32,5 +35,6 @@ public record modelIdentityCard(
         long iat,
         List<modelIdentityPossession> possessions,
         boolean complexContent,
-        int major) implements Serializable {
+        int major,
+        List<String> devices) implements Serializable {
 }

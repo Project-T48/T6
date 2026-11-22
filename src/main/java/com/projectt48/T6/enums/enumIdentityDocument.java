@@ -2,6 +2,7 @@ package com.projectt48.T6.enums;
 
 import com.projectt48.T6.model.identity.modelIdentityBirth;
 import com.projectt48.T6.model.identity.modelIdentityCard;
+import com.projectt48.T6.model.identity.modelIdentityConsent;
 import com.projectt48.T6.model.identity.modelIdentityCopy;
 import com.projectt48.T6.model.identity.modelIdentityCountersign;
 import com.projectt48.T6.model.identity.modelIdentityDelete;
@@ -43,6 +44,8 @@ public enum enumIdentityDocument {
     export("hif.migration.export", modelIdentityExport.class),
     revoke("hif.revoke", modelIdentityRevoke.class),
     delete("hif.delete", modelIdentityDelete.class),
+    /** The consent of a device to an emergency migration, carried by the emergency link (IDENTITY.md §5.7). */
+    consent("hif.consent", modelIdentityConsent.class),
     /** The key of a device, certified by its HiF (SANS-SERVEUR.md §3.1). */
     device("hif.device", modelIdentityDevice.class),
     /** The receipt of the creation of a serverless group, signed by HiF (§3.2). */

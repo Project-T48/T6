@@ -7,7 +7,9 @@ import java.util.ArrayList;
  * The type Model info group count.
  */
 public class modelExtraGroupMessage implements Serializable {
-    private final ArrayList<modelMessageGroup> messageGroups = new ArrayList<>();
+    // not final: Gson writes it when it reads a group (HiF's snapshots), and JDK 26+ warns about (later refuses) a
+    // final field written that way (JEP 500; HiF T6ModelsFinalFieldsTest)
+    private ArrayList<modelMessageGroup> messageGroups = new ArrayList<>();
     private int nbMessage = 0;
 
     public int getNbMessage() {

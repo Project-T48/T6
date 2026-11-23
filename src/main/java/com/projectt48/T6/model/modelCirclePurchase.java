@@ -12,7 +12,9 @@ public class modelCirclePurchase implements Serializable {
 
     @Serial
     private static final long serialVersionUID = 1L;
-    private final HashMap<String, Boolean> purchaseNewReward = new HashMap<>();
+    // not final: Gson writes it when it reads the model, and JDK 26+ warns about (later refuses) a final field
+    // written that way (JEP 500; HiF T6ModelsFinalFieldsTest)
+    private HashMap<String, Boolean> purchaseNewReward = new HashMap<>();
     private String idCircle = "";
     private boolean circle = false;
 

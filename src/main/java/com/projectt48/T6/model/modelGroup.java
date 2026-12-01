@@ -8,6 +8,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.EnumSet;
+import java.util.List;
 
 public class modelGroup implements Serializable {
 
@@ -44,9 +45,22 @@ public class modelGroup implements Serializable {
 
     /**
      * The city where the group was created (HiF CARTE.md §3.2), when its creator chose to give it and the reader may
-     * see it (the type of the group decides); {@code null} otherwise. Only the search sends it.
+     * see it (the type of the group decides); {@code null} otherwise. Only the search and the export of groups send it.
      */
     private modelCity city;
+
+    /**
+     * The surveys of the group (HiF APRES-TESTS.md §1 and §2) as the reader may see them, the newest first;
+     * {@code null} when they are not sent. Only the export of groups fills it (HiF EXPORT.md §8, owner 2026-11-30:
+     * the model holds every structure of a group); the chat reads them by their own route.
+     */
+    private ArrayList<modelSurvey> surveys;
+
+    /**
+     * The events of the group (HiF CARTE.md §4) as the reader may see them, the coming ones first; {@code null} when
+     * they are not sent. Only the export of groups fills it (HiF EXPORT.md §8); the chat reads them by their own route.
+     */
+    private ArrayList<modelGroupEvent> events;
 
     /**
      * Instantiates a new model group.
@@ -66,6 +80,26 @@ public class modelGroup implements Serializable {
 
     public void setCity(modelCity city) {
         this.city = city;
+    }
+
+    /** The surveys of the group, or {@code null} when they were not sent (HiF EXPORT.md §8). */
+    public List<modelSurvey> getSurveys() {
+        return surveys;
+    }
+
+    /** Sets a copy of the surveys; {@code null} means not sent. */
+    public void setSurveys(Collection<modelSurvey> surveys) {
+        this.surveys = surveys == null ? null : new ArrayList<>(surveys);
+    }
+
+    /** The events of the group, or {@code null} when they were not sent (HiF EXPORT.md §8). */
+    public List<modelGroupEvent> getEvents() {
+        return events;
+    }
+
+    /** Sets a copy of the events; {@code null} means not sent. */
+    public void setEvents(Collection<modelGroupEvent> events) {
+        this.events = events == null ? null : new ArrayList<>(events);
     }
 
     /**

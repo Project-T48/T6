@@ -47,6 +47,12 @@ public class modelSurvey implements Serializable {
      */
     private int places;
 
+    /**
+     * The results as this reader may see them ({@link #isResultsVisible()}); {@code null} when they are not sent. Only
+     * the export of groups fills it (HiF EXPORT.md §8); the chat asks for them by their own route.
+     */
+    private modelSurveyResults tally;
+
     public modelSurvey() {
     }
 
@@ -173,5 +179,14 @@ public class modelSurvey implements Serializable {
 
     public void setAnswerCost(double answerCost) {
         this.answerCost = answerCost;
+    }
+
+    /** The results, or {@code null} when they were not sent (HiF EXPORT.md §8). */
+    public modelSurveyResults getTally() {
+        return tally;
+    }
+
+    public void setTally(modelSurveyResults tally) {
+        this.tally = tally;
     }
 }

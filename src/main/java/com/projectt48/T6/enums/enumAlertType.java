@@ -33,7 +33,13 @@ public enum enumAlertType {
      * owner, 2026-11-16: a notice the administration sets, 0 meaning at once, then no T8 connected). A start of 0
      * means called off.
      */
-    maintenance(Level.strong);
+    maintenance(Level.strong),
+    /**
+     * The creator deleted a group the account was a member of; body {@code modelGroupDeleted}, sent to each member
+     * but the creator (owner, 2026-12-01: the deletion goes to the Alerts section too, not only to a short message of
+     * the bubble). Weak: missing it only leaves the group to vanish at the next reload, as before.
+     */
+    groupDeleted(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

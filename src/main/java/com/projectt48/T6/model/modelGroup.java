@@ -63,6 +63,13 @@ public class modelGroup implements Serializable {
     private ArrayList<modelGroupEvent> events;
 
     /**
+     * A conversation between two accounts (HiF CONVERSATIONS.md, owner 2026-12-08): a {@code Private} group locked to
+     * these two accounts, its creator (who opened it) first. {@code null} for every ordinary group, and from a HiF
+     * that does not know conversations: an older client sees an ordinary private group.
+     */
+    private ArrayList<String> conversation;
+
+    /**
      * Instantiates a new model group.
      */
     public modelGroup() {
@@ -255,6 +262,32 @@ public class modelGroup implements Serializable {
 
     public void setInfoMessage(modelExtraGroupMessage infoMessage) {
         this.infoMessage = infoMessage;
+    }
+
+    /** Is this group a conversation between two accounts (HiF CONVERSATIONS.md)? */
+    public boolean isConversation() {
+        return conversation != null && conversation.size() == 2;
+    }
+
+    /** The two accounts of a conversation, the one who opened it first; empty for an ordinary group. */
+    public List<String> getConversation() {
+        return isConversation() ? List.copyOf(conversation) : List.of();
+    }
+
+    /** Makes the group a conversation between these two accounts, or an ordinary group when {@code null}. */
+    public void setConversation(String idOpener, String idOther) {
+        this.conversation = idOpener == null || idOther == null ? null : new ArrayList<>(List.of(idOpener, idOther));
+    }
+
+    /**
+     * The other account of a conversation, seen by {@code idViewer}; {@code null} for an ordinary group or for an
+     * account that is not one of the two.
+     */
+    public String conversationPartner(String idViewer) {
+        if (!isConversation() || idViewer == null) return null;
+        if (idViewer.equals(conversation.get(0))) return conversation.get(1);
+        if (idViewer.equals(conversation.get(1))) return conversation.get(0);
+        return null;
     }
 
     public modelExtraGroupUser getInfoUser() {

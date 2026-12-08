@@ -39,7 +39,14 @@ public enum enumAlertType {
      * but the creator (owner, 2026-12-01: the deletion goes to the Alerts section too, not only to a short message of
      * the bubble). Weak: missing it only leaves the group to vanish at the next reload, as before.
      */
-    groupDeleted(Level.weak);
+    groupDeleted(Level.weak),
+    /**
+     * A conversation between two accounts (HiF CONVERSATIONS.md, owner 2026-12-08): someone asks to talk with the
+     * account (state {@code pending}, sent to the one asked), or the one asked accepted (state {@code accepted}, sent
+     * to the one who asked); body {@code modelConversationRequest}. Strong: the request waits for an answer, and it is
+     * kept for the accounts that are not connected. A refusal is not announced.
+     */
+    conversationRequest(Level.strong);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

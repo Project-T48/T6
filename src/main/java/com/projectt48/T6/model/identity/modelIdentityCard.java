@@ -23,6 +23,8 @@ import java.util.List;
  * @param devices the public keys (base64url) of the devices registered on the master (IDENTITY.md §5.7; owner,
  *                2026-11-22): one of them consents to an emergency migration; never null (empty for none, and in a
  *                card from a HiF that did not say it)
+ * @param identity the public identity every instance shows of the account (owner, 2026-12-08); {@code null} in a card
+ *                 from a HiF that did not give it
  */
 public record modelIdentityCard(
         String id,
@@ -36,5 +38,6 @@ public record modelIdentityCard(
         List<modelIdentityPossession> possessions,
         boolean complexContent,
         int major,
-        List<String> devices) implements Serializable {
+        List<String> devices,
+        modelPublicIdentity identity) implements Serializable {
 }

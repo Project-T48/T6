@@ -74,6 +74,20 @@ public class modelMessageGroup implements Serializable {
 
     private ArrayList<modelMediaSend> mediaSends = new ArrayList<>();
 
+    /**
+     * The form of the message (HiF FORMATS.md, owner 2026-12-13): a text card, before/after, a voice note…, hidden
+     * behind a warning or opened once; {@code null} for a classic message, as every message written before.
+     */
+    private com.projectt48.T6.model.format.modelMessageFormat format;
+
+    public com.projectt48.T6.model.format.modelMessageFormat getFormat() {
+        return format;
+    }
+
+    public void setFormat(com.projectt48.T6.model.format.modelMessageFormat format) {
+        this.format = format;
+    }
+
 
     /**
      * Instantiates a new model message group.

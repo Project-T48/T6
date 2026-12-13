@@ -25,6 +25,7 @@ module com.projectt48.T6 {
     exports com.projectt48.T6.enums;
     exports com.projectt48.T6.model.identity;
     exports com.projectt48.T6.model.mesh;
+    exports com.projectt48.T6.model.format;
 
     // Gson (de)serialises the models by reflection: without this, a client that runs T7 on the module
     // path cannot decode a single event. The module is not required here (T6 needs no JSON library), so

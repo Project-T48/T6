@@ -37,4 +37,7 @@ module com.projectt48.T6 {
 
     // The serverless groups: signed like the identity documents (modelUnify on HiF), read by Gson in T7.
     opens com.projectt48.T6.model.mesh;
+
+    // The forms of a message (HiF FORMATS.md): inside modelMessageGroup, read by Gson in T7 and HiF.
+    opens com.projectt48.T6.model.format;
 }

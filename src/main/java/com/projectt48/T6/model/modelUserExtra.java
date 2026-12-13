@@ -6,6 +6,8 @@ public class modelUserExtra implements Serializable {
     String idUser = "", password = "", email = "";
     private Long dateInscription = 0L, dateNaissance = 0L;
     private boolean read13Circle = false;
+    /** Hidden from the search of people (HiF SUIVIS-ESPACES.md S1); still reachable by the exact identifier. */
+    private boolean hiddenFromSearch = false;
 
     public String getIdUser() {
         return idUser;
@@ -50,6 +52,14 @@ public class modelUserExtra implements Serializable {
 
     public void setRead13Circle(boolean read13Circle) {
         this.read13Circle = read13Circle;
+    }
+
+    public boolean isHiddenFromSearch() {
+        return hiddenFromSearch;
+    }
+
+    public void setHiddenFromSearch(boolean hiddenFromSearch) {
+        this.hiddenFromSearch = hiddenFromSearch;
     }
 
     public Long getDateNaissance() {

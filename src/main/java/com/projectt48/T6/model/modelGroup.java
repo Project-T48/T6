@@ -70,6 +70,13 @@ public class modelGroup implements Serializable {
     private ArrayList<String> conversation;
 
     /**
+     * The owner of a personal space (HiF SUIVIS-ESPACES.md, owner 2026-12-12): a {@code Private} group, one per account,
+     * whose accepted members read and write. {@code null} for every other group, and from a HiF that does not know
+     * spaces: an older client sees an ordinary private group.
+     */
+    private String spaceOf;
+
+    /**
      * Instantiates a new model group.
      */
     public modelGroup() {
@@ -288,6 +295,21 @@ public class modelGroup implements Serializable {
         if (idViewer.equals(conversation.get(0))) return conversation.get(1);
         if (idViewer.equals(conversation.get(1))) return conversation.get(0);
         return null;
+    }
+
+    /** Is this group a personal space (HiF SUIVIS-ESPACES.md)? */
+    public boolean isSpace() {
+        return spaceOf != null && !spaceOf.isEmpty();
+    }
+
+    /** The owner of a personal space; {@code null} for any other group. */
+    public String getSpaceOf() {
+        return isSpace() ? spaceOf : null;
+    }
+
+    /** Makes the group the personal space of this account, or an ordinary group when {@code null}. */
+    public void setSpaceOf(String idOwner) {
+        this.spaceOf = idOwner == null || idOwner.isEmpty() ? null : idOwner;
     }
 
     public modelExtraGroupUser getInfoUser() {

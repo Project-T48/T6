@@ -46,7 +46,25 @@ public enum enumAlertType {
      * to the one who asked); body {@code modelConversationRequest}. Strong: the request waits for an answer, and it is
      * kept for the accounts that are not connected. A refusal is not announced.
      */
-    conversationRequest(Level.strong);
+    conversationRequest(Level.strong),
+    /**
+     * Following an account (HiF SUIVIS-ESPACES.md, owner 2026-12-12): someone asks to follow the account, or invites it
+     * to follow them (state {@code pending}, sent to the one who must answer), or the request was accepted (state
+     * {@code accepted}, sent to the one who asked); body {@code modelFollowRequest}. Strong: the request waits for an
+     * answer. A refusal is not announced.
+     */
+    followRequest(Level.strong),
+    /**
+     * The creator of a group invites the account into it (state {@code pending}, sent to the one invited), or the one
+     * invited accepted (state {@code accepted}, sent to the creator); body {@code modelGroupInvitation} (HiF
+     * SUIVIS-ESPACES.md). Strong: the invitation waits for an answer. A refusal is not announced.
+     */
+    groupInvitation(Level.strong),
+    /**
+     * An account the account follows created a group, private ones included (HiF SUIVIS-ESPACES.md S4); body
+     * {@code modelFollowedGroup}, sent to each accepted follower. Weak: a session may decline it.
+     */
+    followedGroup(Level.weak);
 
     /** Whether a session may decline the alerts of a kind. */
     public enum Level {

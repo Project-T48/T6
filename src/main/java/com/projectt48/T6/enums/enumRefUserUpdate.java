@@ -17,5 +17,10 @@ public enum enumRefUserUpdate {
      * déjà déposé sous {@code RessourceUser/<idUser>/}. Ajoutée en dernier : l'ordre existant ne
      * bouge pas.
      */
-    photo
+    photo,
+    /**
+     * Hidden from the search of people (HiF SUIVIS-ESPACES.md S1, owner 2026-12-12): {@code true} or {@code false}.
+     * The account stays reachable by its exact identifier.
+     */
+    hiddenFromSearch
 }

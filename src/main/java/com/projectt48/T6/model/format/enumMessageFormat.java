@@ -21,8 +21,11 @@ public enum enumMessageFormat {
     annotated(List.of("imageMedia"), 1, 1),
     /** One sound recorded in T8, with its wave and its duration. */
     voiceNote(List.of("sonMedia"), 1, 1),
-    /** Photos, then one sound played over them. */
-    soundSlideshow(List.of("imageMedia", "sonMedia"), 2, 21),
+    /**
+     * Photos, then one sound played over them. As many photos as the author's circle lets a message carry (its number
+     * of media, the sound included): the circle's rule, never one of the format (owner, 2026-12-14).
+     */
+    soundSlideshow(List.of("imageMedia", "sonMedia"), 2, Integer.MAX_VALUE),
     /** 3 to 6 seconds of video without sound, looping in the bubble. */
     shortLoop(List.of("videoMedia"), 1, 1);
 

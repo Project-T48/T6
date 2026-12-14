@@ -5,7 +5,7 @@
 
     <groupId>com.projectt48</groupId>
     <artifactId>T6</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <packaging>jar</packaging>
     <name>T6</name>
     <description>Core partagé : le contrat d'échange entre HiF et ses clients : le contrat d'échange, et rien d'autre.</description>

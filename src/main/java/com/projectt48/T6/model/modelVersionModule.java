@@ -6,15 +6,14 @@ package com.projectt48.T6.model;
 import java.io.Serializable;
 
 /**
- * Les versions que le serveur publie pour ses modules.
+ * The versions the server publishes for its modules.
  *
- * <p>Un client compare ces numéros aux siens pour savoir s'il est dépassé — avant d'ouvrir une
- * session, faute de quoi il découvrirait sa vétusté par un refus.
+ * <p>A client compares these numbers with its own to know whether it is outdated — before opening a session,
+ * otherwise it would discover its age through a refusal.
  *
- * <p>Les noms de champs suivent exactement ceux de la réponse de {@code selectVersion} : c'est ce
- * qui permet de la désérialiser sans table de correspondance. Le côté client nommait
- * {@code versionNew} ce que le serveur appelle {@code versionNews} — la lecture ne trouvait donc
- * jamais cette valeur et retombait sur zéro.
+ * <p>The field names follow exactly those of the answer of {@code selectVersion}: this is what makes it possible to
+ * deserialise it without a mapping table. The client side named {@code versionNew} what the server calls {@code
+ * versionNews} — so the reading never found this value and fell back on zero.
  */
 public class modelVersionModule implements Serializable {
 

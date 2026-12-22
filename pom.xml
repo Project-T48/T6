@@ -13,9 +13,9 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <!-- Java 21 : le plancher des bibliothèques maison (globalEncrypt-vector, modelUnify, T10
-             sont tous en bytecode 65). Le serveur tourne en 26 et lit donc sans peine ; c'est
-             l'application Android qui devra monter sa chaîne d'outils pour lire du 65. -->
+        <!-- Java 21: the floor of the in-house libraries (globalEncrypt-vector, modelUnify, T10 are all in bytecode
+             65). The server runs on 26 and therefore reads it without trouble; it is the Android application that
+             will have to raise its toolchain to read 65. -->
         <java.version>21</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven.compiler.source>${java.version}</maven.compiler.source>
@@ -78,9 +78,9 @@
     </build>
 
     <dependencies>
-        <!-- Annotations de nullité seules : rien qui lie le core à un hôte. Surtout pas
-             androidx.annotation, que les modèles de l'application portaient jusqu'ici — un core
-             consommé par un serveur ne peut pas dépendre du SDK Android. -->
+        <!-- Nullability annotations only: nothing that ties the core to a host. Above all not androidx.annotation,
+             which the application's models carried until now — a core consumed by a server cannot depend on the
+             Android SDK. -->
         <dependency>
             <groupId>org.jspecify</groupId>
             <artifactId>jspecify</artifactId>

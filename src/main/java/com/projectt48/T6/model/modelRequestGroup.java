@@ -8,10 +8,10 @@ import com.projectt48.T6.enums.enumRefActionGroupSuivi;
 import java.io.Serializable;
 
 /**
- * La demande d'un utilisateur envers un groupe : rejoindre, être accepté, être banni.
+ * A user's request towards a group: join, be accepted, be banned.
  *
- * <p>Elle accompagne le groupe dans la réponse de {@code selectGroupSuivi} sans s'y confondre —
- * un même groupe est vu différemment selon l'utilisateur qui le demande.
+ * <p>It comes with the group in the answer of {@code selectGroupSuivi} without merging with it — the same group is
+ * seen differently depending on the user who asks for it.
  */
 public class modelRequestGroup implements Serializable {
 

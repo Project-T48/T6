@@ -20,8 +20,8 @@ public enum enumEmailHeader implements Serializable {
 
     insertNewGroup,
 
-    // présentes côté client seulement jusqu'ici : le core prend l'union, un en-tête d'email
-    // fait partie du contrat des deux côtés
+    // present on the client side only until now: the core takes the union, an email header is part of the contract on
+    // both sides
     bannedUserGroup,
 
     AcceptUserGroup

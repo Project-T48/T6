@@ -118,7 +118,7 @@ public class modelExtraGroupUser implements Serializable {
         this.mapUserAndStatus = mapUserAndStatus;
     }
 
-    // la table est lue et écrite depuis plusieurs fils côté serveur : les accès passent par le moniteur
+    // the table is read and written from several threads on the server side: accesses go through the monitor
     public synchronized enumRefActionGroupSuivi getUserStatus(String idUser) {
         final enumRefActionGroupSuivi status = mapUserAndStatus.get(idUser);
         return status != null ? status : enumRefActionGroupSuivi.never;

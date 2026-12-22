@@ -127,8 +127,8 @@ public class modelUserWs implements Serializable {
     }
 
     public void setListGroupConnectedMachine(String machine, ArrayList<String> listGroupConnected, boolean removeOldValue) {
-        // une seule opération sur la table : un lecteur ne voit jamais la machine absente entre
-        // le retrait de l'ancienne liste et la pose de la nouvelle
+        // a single operation on the table: a reader never sees the machine missing between the removal of the old
+        // list and the setting of the new one
         mapListGroupConnectedMachine.compute(machine, (key, old) -> {
             final ArrayList<String> tempoList = new ArrayList<>();
             if (old != null && !removeOldValue) tempoList.addAll(old);

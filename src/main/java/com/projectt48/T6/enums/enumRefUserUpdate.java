@@ -13,9 +13,8 @@ public enum enumRefUserUpdate {
     read13Circle,
 
     /**
-     * La photo de profil : la valeur est le chemin, relatif au serveur de ressources, d'un fichier
-     * déjà déposé sous {@code RessourceUser/<idUser>/}. Ajoutée en dernier : l'ordre existant ne
-     * bouge pas.
+     * The profile photo: the value is the path, relative to the resource server, of a file already uploaded under
+     * {@code RessourceUser/<idUser>/}. Added last: the existing order does not move.
      */
     photo,
     /**

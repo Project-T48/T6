@@ -1,22 +1,20 @@
 /**
- * T6 — le contrat d'échange entre HiF et ses clients.
+ * T6 — the exchange contract between HiF and its clients.
  *
- * <p>Ce module ne contient que ce que les deux côtés doivent comprendre de la même façon : les
- * modèles qui circulent et les énumérations qui les qualifient. Rien d'autre. Pas de servlet, pas
- * de SDK Android, pas de transport : un core que le serveur et l'application peuvent tous deux
- * lire sans hériter des dépendances de l'autre.
+ * <p>This module only contains what both sides must understand in the same way: the models that circulate and the
+ * enumerations that qualify them. Nothing else. No servlet, no Android SDK, no transport: a core that the server and
+ * the application can both read without inheriting each other's dependencies.
  *
- * <p>Ce qui n'y entre pas, et pourquoi :
+ * <p>What does not go in, and why:
  * <ul>
- *   <li>{@code modelCommonWs} — deux classes de même nom pour deux choses différentes : registres
- *       de sessions côté serveur, caches d'images et de groupes côté client. Chacun garde la
- *       sienne ;</li>
- *   <li>{@code enumLog} — les canaux de journalisation appartiennent à l'hôte, pas au contrat ;</li>
- *   <li>{@code modelCircle} — les deux versions ont réellement divergé, à réconcilier avant
- *       reprise.</li>
+ *   <li>{@code modelCommonWs} — two classes of the same name for two different things: session registers
+ *       on the server side, image and group caches on the client side. Each keeps its own;</li>
+ *   <li>{@code enumLog} — the logging channels belong to the host, not to the contract;</li>
+ *   <li>{@code modelCircle} — the two versions have really diverged, to be reconciled before taking it
+ *       over.</li>
  * </ul>
  *
- * <p>Java 21 : c'est le plancher des bibliothèques maison consommées par les deux côtés.
+ * <p>Java 21: it is the floor of the in-house libraries consumed by both sides.
  */
 module com.projectt48.T6 {
     requires transitive org.jspecify;

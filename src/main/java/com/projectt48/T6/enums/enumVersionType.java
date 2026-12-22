@@ -16,9 +16,8 @@ public enum enumVersionType {
     }
 
     /**
-     * Retrouve la constante d'après son libellé ({@link #getValue()}), ou {@code null} si aucune ne
-     * correspond. Remplace {@code valueOf(int)}, dont la table était indexée par libellé et ne
-     * répondait donc jamais à un entier.
+     * Finds the constant from its label ({@link #getValue()}), or {@code null} if none matches. Replaces {@code
+     * valueOf(int)}, whose table was indexed by label and therefore never answered an integer.
      */
     public static enumVersionType fromValue(String value) {
         for (enumVersionType type : values()) {

@@ -38,7 +38,7 @@ public class modelUserExtra implements Serializable {
     }
 
     /**
-     * Sets date inscription.
+     * Sets the registration date.
      *
      * @param dateInscription the date inscription
      */

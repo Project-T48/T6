@@ -8,6 +8,19 @@ import java.io.Serializable;
 public class modelRequestGroupUserWs implements Serializable {
     private enumRefActionGroupSuivi refActionGroupSuivi = enumRefActionGroupSuivi.request;
     private String idGroup = "", idUserCreatorRequest = "", idUserInsert = "", keyRequestGroupUserWs = "";
+    private String reason;
+
+    /**
+     * Why the account was banned or taken out, {@code null} when nothing was written (HiF BANNISSEMENTS.md). HiF writes
+     * it from its history; what a client sends here is not read.
+     */
+    public String getReason() {
+        return reason;
+    }
+
+    public void setReason(String reason) {
+        this.reason = reason;
+    }
 
     public String getIdUserCreatorRequest() {
         return idUserCreatorRequest;

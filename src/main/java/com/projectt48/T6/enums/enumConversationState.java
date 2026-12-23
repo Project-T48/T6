@@ -10,5 +10,14 @@ public enum enumConversationState {
     /** Accepted: both accounts are members of the conversation. */
     accepted,
     /** Refused: the one who asked may ask again once {@code retryAt} has passed. */
-    refused
+    refused,
+    /**
+     * An alert only, never the state of a request (HiF UNDERGROUND.md §6.4, owner 2026-12-23): {@code idFrom} entered the
+     * 13th circle, where it only reads this conversation; {@code idTo} may let it write.
+     */
+    writingAsked,
+    /** An alert only: {@code idFrom} lets {@code idTo}, in the 13th circle, write in the conversation. */
+    writingOpened,
+    /** An alert only: {@code idFrom} no longer lets {@code idTo} write in the conversation. */
+    writingClosed
 }

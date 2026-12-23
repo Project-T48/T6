@@ -28,11 +28,22 @@ import java.util.Map;
  *                          APRES-TESTS.md §1, owner's answers of 2026-11-14); false from an older HiF
  * @param liveConnections   how many secondary HiF servers this account may follow in real time (WebSocket), from the
  *                          item bought in its circles (owner, 2026-11-17); 0 from an older HiF
+ * @param space             its rights in its own personal space, those of the Masters whatever its circle (owner,
+ *                          2026-12-23, HiF 2.0.0-beta-151); {@code null} inside these, and from an older HiF
  */
 public record modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
                                 int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
-                                Map<String, Double> costs, boolean complexContent, int liveConnections)
+                                Map<String, Double> costs, boolean complexContent, int liveConnections,
+                                modelCircleRights space)
         implements Serializable {
+
+    /** The rights without those in its own space (a HiF before beta-151). */
+    public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,
+                             int sizeExtraUser, int numberExtraUser, int numberUserConvers, List<String> rewards,
+                             Map<String, Double> costs, boolean complexContent, int liveConnections) {
+        this(idCircle, lawLevel, master, fallen, timeDisplay, sizeExtraUser, numberExtraUser, numberUserConvers, rewards,
+                costs, complexContent, liveConnections, null);
+    }
 
     /** The rights without the real-time connections (a HiF before beta-59). */
     public modelCircleRights(String idCircle, int lawLevel, boolean master, boolean fallen, long timeDisplay,

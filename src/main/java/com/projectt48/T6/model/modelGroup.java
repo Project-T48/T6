@@ -83,10 +83,25 @@ public class modelGroup implements Serializable {
     private String spaceOf;
 
     /**
+     * In a conversation one account of which is in the 13th circle, may that one write (HiF UNDERGROUND.md §6.4, HiF
+     * 2.0.0-beta-151)? {@code null} for every other group, and from an older HiF.
+     */
+    private com.projectt48.T6.enums.enumConversationWriting conversationWriting;
+
+    /**
      * Instantiates a new model group.
      */
     public modelGroup() {
 
+    }
+
+    /** May the account of the conversation that is in the 13th circle write? {@code null} when neither is there. */
+    public com.projectt48.T6.enums.enumConversationWriting getConversationWriting() {
+        return conversationWriting;
+    }
+
+    public void setConversationWriting(com.projectt48.T6.enums.enumConversationWriting conversationWriting) {
+        this.conversationWriting = conversationWriting;
     }
 
     public String getName() {

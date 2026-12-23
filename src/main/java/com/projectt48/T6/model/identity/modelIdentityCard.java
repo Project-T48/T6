@@ -25,6 +25,8 @@ import java.util.List;
  *                card from a HiF that did not say it)
  * @param identity the public identity every instance shows of the account (owner, 2026-12-08); {@code null} in a card
  *                 from a HiF that did not give it
+ * @param fall the tier the account is in, or whose count still runs (owner, 2026-12-23): each instance applies it;
+ *             {@code null} without one, and in a card from a HiF that did not say it
  */
 public record modelIdentityCard(
         String id,
@@ -39,5 +41,6 @@ public record modelIdentityCard(
         boolean complexContent,
         int major,
         List<String> devices,
-        modelPublicIdentity identity) implements Serializable {
+        modelPublicIdentity identity,
+        modelIdentityFall fall) implements Serializable {
 }

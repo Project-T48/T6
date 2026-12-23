@@ -19,6 +19,8 @@ import java.util.List;
  * @param photo base64url SHA-256 of the profile photo, empty without one
  * @param purchases the items bought, each tied to the circle it was bought in
  * @param rewards the unique rewards
+ * @param fall the tier the account is in, or whose count still runs (owner, 2026-12-23), as in the card; {@code null}
+ *             without one, and in a copy from a HiF that did not say it
  */
 public record modelIdentityAccount(
         String email,
@@ -31,5 +33,6 @@ public record modelIdentityAccount(
         boolean darkTheme,
         String photo,
         List<modelIdentityPurchase> purchases,
-        List<modelIdentityReward> rewards) implements Serializable {
+        List<modelIdentityReward> rewards,
+        modelIdentityFall fall) implements Serializable {
 }

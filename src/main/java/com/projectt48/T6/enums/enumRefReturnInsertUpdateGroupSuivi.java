@@ -7,7 +7,9 @@ public enum enumRefReturnInsertUpdateGroupSuivi {
     countNo,
     requestNo ,
     ok ,
-    /** The thirteenth circle keeps the account and the creator of the group apart (HiF 2.0.0-beta-20). */
+    /** The account and the group are on either side of the Underground (HiF UNDERGROUND.md §6.3). */
     circle13 ,
+    /** The group is read only: its creator entered the Underground (HiF UNDERGROUND.md §6.4, HiF 2.0.0-beta-150). */
+    groupFrozen ,
     neverLand
 }

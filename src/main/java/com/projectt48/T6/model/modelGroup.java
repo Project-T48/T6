@@ -37,6 +37,12 @@ public class modelGroup implements Serializable {
     private boolean reported = false;
 
     /**
+     * The group is read only for everyone: its creator entered the Underground (HiF UNDERGROUND.md §6.4, HiF
+     * 2.0.0-beta-150). Never a personal space nor a conversation; false from an older HiF.
+     */
+    private boolean frozen = false;
+
+    /**
      * The kinds of content the creator forbade at the creation of the group, never changed afterwards (HiF
      * APRES-TESTS.md §3); empty for a group that forbids nothing, and for every group made before. A name this
      * version does not know arrives as {@code null} and is ignored by {@link #getForbiddenContent()}.
@@ -231,6 +237,15 @@ public class modelGroup implements Serializable {
      */
     public void setTags(ArrayList<String> tagGroup) {
         this.tags = tagGroup;
+    }
+
+    /** Is the group read only for everyone, its creator having entered the Underground (HiF UNDERGROUND.md §6.4)? */
+    public boolean isFrozen() {
+        return frozen;
+    }
+
+    public void setFrozen(boolean frozen) {
+        this.frozen = frozen;
     }
 
     public boolean isReported() {

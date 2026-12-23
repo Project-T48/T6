@@ -2,19 +2,23 @@ package com.projectt48.T6.model;
 
 import java.io.Serializable;
 
+/**
+ * Where the reports put an account (HiF UNDERGROUND.md §6.2): the tier of its last fall among « Les déchus », as HiF
+ * decided it. A temporary tier keeps the account among the fallen; the last one is the 13th circle.
+ */
 public class modelReportedUser implements Serializable {
     String idUserReported = "", idUserLastReport = "";
-    float numberReport = 0f;
     Long lastDateReport = 0L;
-    /** The thirteenth circle as HiF decided it: 0 never banished, 1 to 3 temporary, 4 for good. */
-    int banLevel = 0;
-    /** When the current level was reached, 0 if never. */
-    long bannedSince = 0L;
-    /** When the banishment ends: {@link #FOREVER} for good, 0 if never banished. */
-    long bannedUntil = 0L;
-
-    /** The end of a banishment for good. */
-    public static final long FOREVER = -1L;
+    /** The falls counted since the count last started from zero, 0 for an account that never fell. */
+    int falls = 0;
+    /** The tier of the last fall, from 1 to {@link #tierCount}; 0 for an account that never fell. */
+    int tier = 0;
+    /** The number of tiers of this HiF at that fall: 3, 4 or 5. */
+    int tierCount = 0;
+    /** When the tier started, 0 if never. */
+    long tierSince = 0L;
+    /** When the tier ends, 0 if never. */
+    long tierUntil = 0L;
 
     public String getIdUserReported() {
         return idUserReported;
@@ -32,14 +36,6 @@ public class modelReportedUser implements Serializable {
         this.idUserLastReport = idUserLastReport;
     }
 
-    public float getNumberReport() {
-        return numberReport;
-    }
-
-    public void setNumberReport(float numberReport) {
-        this.numberReport = numberReport;
-    }
-
     public Long getLastDateReport() {
         return lastDateReport;
     }
@@ -48,32 +44,53 @@ public class modelReportedUser implements Serializable {
         this.lastDateReport = lastDateReport;
     }
 
-    public int getBanLevel() {
-        return banLevel;
+    public int getFalls() {
+        return falls;
     }
 
-    public void setBanLevel(int banLevel) {
-        this.banLevel = banLevel;
+    public void setFalls(int falls) {
+        this.falls = falls;
     }
 
-    public long getBannedSince() {
-        return bannedSince;
+    public int getTier() {
+        return tier;
     }
 
-    public void setBannedSince(long bannedSince) {
-        this.bannedSince = bannedSince;
+    public void setTier(int tier) {
+        this.tier = tier;
     }
 
-    public long getBannedUntil() {
-        return bannedUntil;
+    public int getTierCount() {
+        return tierCount;
     }
 
-    public void setBannedUntil(long bannedUntil) {
-        this.bannedUntil = bannedUntil;
+    public void setTierCount(int tierCount) {
+        this.tierCount = tierCount;
     }
 
-    /** Is the account in the thirteenth circle at this time, as HiF decided? */
+    public long getTierSince() {
+        return tierSince;
+    }
+
+    public void setTierSince(long tierSince) {
+        this.tierSince = tierSince;
+    }
+
+    public long getTierUntil() {
+        return tierUntil;
+    }
+
+    public void setTierUntil(long tierUntil) {
+        this.tierUntil = tierUntil;
+    }
+
+    /** Is the account in a tier at this time, whichever it is? HiF then refuses every report about it. */
+    public boolean isHeldAt(long now) {
+        return tier > 0 && now < tierUntil;
+    }
+
+    /** Is the account in the last tier at this time: the 13th circle? */
     public boolean isBannedAt(long now) {
-        return bannedUntil == FOREVER || (banLevel > 0 && now < bannedUntil);
+        return isHeldAt(now) && tier >= tierCount;
     }
 }

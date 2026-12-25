@@ -5,7 +5,7 @@
 
     <groupId>com.projectt48</groupId>
     <artifactId>T6</artifactId>
-    <version>1.6.0</version>
+    <version>1.6.1</version>
     <packaging>jar</packaging>
     <name>T6</name>
     <description>Core partagé : le contrat d'échange entre HiF et ses clients : le contrat d'échange, et rien d'autre.</description>
@@ -22,9 +22,9 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <release.url>https://maven.project-t48.com/repository/projectt48-release</release.url>
         <snapshot.url>https://maven.project-t48.com/repository/projectt48-snapshot</snapshot.url>
-        <plugin.compiler.version>3.13.0</plugin.compiler.version>
-        <plugin.deploy.version>3.1.2</plugin.deploy.version>
-        <jspecify.version>1.0.0</jspecify.version>
+        <plugin.compiler.version>3.16.0</plugin.compiler.version>
+        <plugin.deploy.version>3.2.0</plugin.deploy.version>
+        <jspecify.version>1.0.1</jspecify.version>
     </properties>
 
     <distributionManagement>
